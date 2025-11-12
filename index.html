@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screaming Exhaust</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+    body {
+      font-family: 'Press Start 2P', cursive;
+      background: radial-gradient(circle at center, #1b1b1b, #0d0d0d);
+      color: #00ffcc;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      font-size: 18px;
+      background: #111;
+      border-bottom: 3px solid #00ffcc;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #111;
+      border-bottom: 3px solid #00ffcc;
+    }
+
+    nav a {
+      color: #00ffcc;
+      text-decoration: none;
+      margin: 10px 20px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #fff;
+      text-shadow: 0 0 5px #00ffcc;
+    }
+
+    section {
+      padding: 40px;
+      text-align: center;
+    }
+
+    /* Galería */
+    .gallery {
+      width: 80%;
+      margin: 20px auto;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid #00ffcc;
+      border-radius: 8px;
+    }
+
+    .gallery img {
+      width: 100%;
+      position: absolute;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .gallery img.active {
+      opacity: 1;
+    }
+
+    /* Controles */
+    .controles {
+      background: rgba(0, 0, 0, 0.6);
+      display: inline-block;
+      padding: 20px;
+      border: 2px solid #00ffcc;
+      border-radius: 10px;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    /* Redes */
+    footer {
+      background: #111;
+      padding: 20px;
+      text-align: center;
+      border-top: 3px solid #00ffcc;
+    }
+
+    footer a {
+      color: #00ffcc;
+      text-decoration: none;
+      margin: 0 15px;
+    }
+
+    footer a:hover {
+      color: white;
+      text-shadow: 0 0 5px #00ffcc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SCREAMING EXHAUST</h1>
+    <p>By ELSUJETO, JOJO, ANONYMOUS, MONSTER, VALVULA 667</p>
+  </header>
+
+  <nav>
+    <a href="#inicio">Qué es</a>
+    <a href="#comojugar">Cómo Jugar</a>
+    <a href="#descargas">Descargar</a>
+    <a href="#redes">Redes</a>
+  </nav>
+
+  <!-- QUÉ ES -->
+  <section id="inicio">
+    <h2>¿Qué es Screaming Exhaust?</h2>
+    <div class="gallery" id="galeriaInicio">
+      <img src="img1.png" class="active" alt="Captura del juego 1">
+      <img src="img2.png" alt="Captura del juego 2">
+      <img src="img3.png" alt="Captura del juego 3">
+    </div>
+    <p>Screaming Exhaust es un juego retro de carreras de vista cenital donde podras probar tus habilidades de manejo con tus amigos, familiares o hasta con la IA integrada del juego.</p>
+  </section>
+
+  <!-- CÓMO JUGAR -->
+  <section id="comojugar">
+    <h2>Cómo Jugar</h2>
+    <div class="gallery" id="galeriaComoJugar">
+      <img src="img4.png" class="active" alt="Tutorial 1">
+      <img src="img5.png" alt="Tutorial 2">
+      <img src="img6.png" alt="Tutorial 3">
+    </div>
+
+    <div class="controles">
+      <h3>Controles</h3>
+      <p>Movimiento: P1: "A" izquierda, "D" derecha / P2: "Flecha izquierda" izquierda, "Flecha derecha" derecha/p>
+      <p>Acelerar: P1: "W" / P2: "Flecha superior"</p>
+      <p>Frenar: P1: "S" / P2: "Flecha inferior"</p>
+      <p>Pausa: "Escape"</p>
+      <p>Marcha atras: P1 "S" + "R" / P2 "Flecha inferior" + "Ctrl derecho"</p>
+    </div>
+  </section>
+
+  <!-- DESCARGAS -->
+  <section id="descargas">
+    <h2>Descargar</h2>
+    <div class="gallery" id="galeriaDescargas">
+      <img src="img7.png" class="active" alt="Descarga 1">
+      <img src="img8.png" alt="Descarga 2">
+      <img src="img9.png" alt="Descarga 3">
+    </div>
+    <p>Podés descargar la última versión del juego aquí:</p>
+    <p><a href="https://www.mediafire.com/file/l7zcnfegihhlj18/Screaming_Exhaust.zip/file" target="_blank" style="color:#fff;">➡ Descargar Screaming Exhaust</a></p>
+  </section>
+
+  <!-- REDES -->
+  <section id="redes">
+    <h2>Redes</h2>
+    <p>Seguinos para más novedades:</p>
+    <footer>
+      <a href="<!-- PON TU LINK DE INSTAGRAM AQUÍ -->" target="_blank">Instagram</a>
+      <a href="<!-- PON TU LINK DE YOUTUBE AQUÍ -->" target="_blank">YouTube</a>
+    </footer>
+  </section>
+
+  <script>
+    // Transición automática de imágenes
+    function iniciarGaleria(id) {
+      const galeria = document.getElementById(id);
+      const imagenes = galeria.getElementsByTagName("img");
+      let indice = 0;
+
+      setInterval(() => {
+        imagenes[indice].classList.remove("active");
+        indice = (indice + 1) % imagenes.length;
+        imagenes[indice].classList.add("active");
+      }, 3000);
+    }
+
+    iniciarGaleria("galeriaInicio");
+    iniciarGaleria("galeriaComoJugar");
+    iniciarGaleria("galeriaDescargas");
+  </script>
+</body>
+</html>
